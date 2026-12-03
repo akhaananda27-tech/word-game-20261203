@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portmanteau Factory — a word game</title>
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="factory">
+
+  <!-- ============ START SCREEN: title + how-to-play ============ -->
+  <section id="screen-start" class="screen">
+    <p class="eyebrow">A WORD GAME ABOUT INVENTING WORDS</p>
+    <h1>🏭 Portmanteau<br>Factory</h1>
+    <p class="tagline">The factory forges brand-new words. You are the foreman:
+      read the definition, pick two word-halves, and combine them into the
+      portmanteau it describes.</p>
+
+    <div class="panel" id="howto-panel">
+      <h2>How to play</h2>
+      <ol>
+        <li><strong>Read the definition</strong> — e.g. <em>“a holiday spent
+          entirely at home, in pyjamas”</em>.</li>
+        <li><strong>Pick one half</strong> from the left column and
+          <strong>one half</strong> from the right column.</li>
+        <li><strong>Hit COMBINE.</strong> Right pair? The factory stamps out
+          your new word (<em>stay + cation = staycation</em>) and pays you.
+          Wrong pair? You forge a nonsense word — melted down, try again.</li>
+      </ol>
+      <h2>The twist</h2>
+      <p>Every definition describes a word that <em>should</em> exist. Your job
+        is to invent it from spare parts — and every wrong combine still
+        spells something gloriously fake.</p>
+      <h2>Controls</h2>
+      <p><strong>Mouse:</strong> click a half, click a half, click COMBINE.<br>
+      <strong>Keyboard:</strong> <kbd>1</kbd>–<kbd>4</kbd> left halves,
+      <kbd>5</kbd>–<kbd>8</kbd> right halves, <kbd>Enter</kbd> combines,
+      <kbd>N</kbd> next round.</p>
+      <h2>Scoring</h2>
+      <p><strong>10 rounds, 30 seconds each.</strong> 100 pts per correct word,
+        +5 pts per second left on the clock, +25 pts per streak step.
+        Streaks reset on a wrong combine or a timeout.</p>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="start-btn" class="big-btn">▶ START FORGING</button>
+      <button type="button" id="howto-btn" class="ghost-btn">Hide how to play</button>
+    </div>
+  </section>
+
+  <!-- ============ ROUND SCREEN ============ -->
+  <section id="screen-round" class="screen hidden">
+    <header class="hud">
+      <span id="hud-round">Round 1 / 10</span>
+      <span id="hud-score">Score 0</span>
+      <span id="hud-streak">Streak —</span>
+    </header>
+    <div class="timer"><div id="timer-fill"></div><span id="timer-text">30s</span></div>
+
+    <p class="label">THE FACTORY NEEDS A WORD FOR…</p>
+    <p id="definition" class="definition">“…”</p>
+
+    <div class="columns">
+      <div class="column">
+        <p class="col-title">◀ FIRST HALF</p>
+        <div id="left-halves" class="halves"></div>
+      </div>
+      <div class="forge">
+        <div class="forge-word" id="round-word">???</div>
+        <button type="button" id="combine-btn" class="big-btn">⚙ COMBINE</button>
+        <button type="button" id="next-btn" class="ghost-btn hidden">NEXT ROUND →</button>
+      </div>
+      <div class="column">
+        <p class="col-title">SECOND HALF ▶</p>
+        <div id="right-halves" class="halves"></div>
+      </div>
+    </div>
+
+    <div id="feedback" class="feedback hidden">
+      <div id="feedback-word" class="feedback-word">staycation</div>
+      <p id="feedback-line" class="feedback-line">✓ That's a word!</p>
+      <p id="feedback-joke" class="feedback-joke"></p>
+    </div>
+  </section>
+
+  <!-- ============ FINAL SCREEN ============ -->
+  <section id="screen-end" class="screen hidden">
+    <p class="eyebrow">SHIFT COMPLETE</p>
+    <h1>Factory Report</h1>
+    <div id="final-score" class="final-score">0 pts</div>
+    <p id="final-rank" class="final-rank">Factory Intern</p>
+    <p id="final-solved" class="final-detail">0 / 10 words forged</p>
+    <p id="final-streak" class="final-detail">Best streak: ×0</p>
+    <p class="tagline">The factory floor applauds. Come back tomorrow and
+      forge even bigger words.</p>
+    <div class="actions">
+      <button type="button" id="again-btn" class="big-btn">↻ PLAY AGAIN</button>
+    </div>
+  </section>
+
+  <footer>Portmanteau Factory — an original word game. No network, no install.</footer>
+</main>
+<script type="module" src="src/ui.js"></script>
+</body>
+</html>
